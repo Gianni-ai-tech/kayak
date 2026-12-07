@@ -26,6 +26,8 @@ Booking.com ────────> data/hotels.csv ────────�
 - **Scraping** : Booking renvoie un challenge JavaScript aux clients HTTP simples. Le jeu livré a été collecté avec `scripts/booking_in_browser.js`, exécuté dans un onglet booking.com : `fetch` same-origin + `DOMParser`, 1 s entre deux pages. `kayak/booking.py` fait la même chose avec Playwright, pour rejouer en ligne de commande.
 - **Infrastructure** : S3 et RDS PostgreSQL (`db.t4g.micro`, une seule zone, 20 Go) en `eu-west-3`. L'ETL tourne dans AWS CloudShell. Le groupe de sécurité n'ouvre le port 5432 qu'à l'IP de CloudShell.
 - **Modèle** : `cities(city_id PK, …)` 1-n `hotels(hotel_id PK, city_id FK, …)`.
+- **Dédoublonnage** sur la clé ville + URL Booking : 700 lignes pour 699 URL distinctes, car un même hôtel (près de Colmar) est proposé pour deux lieux voisins, Eguisheim et le château du Haut-Kœnigsbourg. Il est gardé une fois par ville.
+- **Fichier enrichi** : `data/hotels_enriched.csv` (une ligne par hôtel avec la météo de sa ville), écrit par l'ETL dans `s3://<bucket>/processed/`.
 
 ## Rejouer
 ```bash
